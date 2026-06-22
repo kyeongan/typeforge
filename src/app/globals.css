@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/*
+ * TypeForge uses a dark "forge" aesthetic: deep slate background with a molten
+ * amber/orange accent. Colors are exposed as theme tokens so utility classes
+ * like bg-forge / text-ember work throughout the app.
+ */
+@theme {
+  --color-coal-950: #0a0c12;
+  --color-coal-900: #0e1118;
+  --color-coal-850: #141823;
+  --color-coal-800: #1b2130;
+  --color-coal-700: #2a3142;
+  --color-coal-600: #3b4356;
+  --color-ash-400: #8b93a7;
+  --color-ash-300: #aeb6c7;
+
+  --color-ember-500: #f97316;
+  --color-ember-400: #fb923c;
+  --color-ember-300: #fdba74;
+  --color-forge: #f59e0b;
+
+  --color-spark-green: #34d399;
+  --color-spark-red: #f87171;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(249, 115, 22, 0.08), transparent 60%),
+    var(--color-coal-950);
+  color: var(--color-ash-300);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, themed scrollbars to match the dark UI. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-coal-700) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-coal-700);
+  border-radius: 9999px;
+}

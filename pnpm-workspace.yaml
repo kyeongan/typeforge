@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: false
+# Not a monorepo — this file exists only to record pnpm settings.
+# We intentionally skip sharp's native build: Next.js image optimization is
+# disabled (images.unoptimized) for the static export, so sharp is never used.
+ignoredBuiltDependencies:
+  - sharp
