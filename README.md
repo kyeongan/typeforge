@@ -71,18 +71,21 @@ emits a static `./out` folder. Host it anywhere.
 - **Build output directory:** `out`
 - No environment variables required.
 
-### GitHub Pages
+### GitHub Pages (automated)
 
-For a **project** site served from `https://<user>.github.io/<repo>/`, set the base
-path at build time so asset URLs resolve:
+This repo ships a GitHub Actions workflow at
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) that builds and deploys
+on every push to `main`. To enable it:
 
-```bash
-NEXT_PUBLIC_BASE_PATH=/<repo> pnpm build
-```
+1. Push the repo to GitHub with the name **`typeforge`** (the workflow sets
+   `NEXT_PUBLIC_BASE_PATH=/typeforge` so the project site resolves at
+   `https://<you>.github.io/typeforge/`).
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. Push to `main` — the site deploys automatically.
 
-Then publish the `out/` folder (e.g. via the official Pages action, or push it to a
-`gh-pages` branch). For a **user/organization** site or a custom domain served from
-the root, build without `NEXT_PUBLIC_BASE_PATH`.
+> Using a different repo name, a user/org site, or a custom domain (served from the
+> root)? Change `NEXT_PUBLIC_BASE_PATH` in the workflow to `/<your-repo>`, or remove it
+> entirely for root-served sites.
 
 ### Anything else
 
