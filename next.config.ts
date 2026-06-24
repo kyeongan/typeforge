@@ -13,6 +13,9 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const nextConfig: NextConfig = {
   output: "export",
   basePath: basePath || undefined,
+  // Emit each route as a directory with index.html so static hosts (GitHub
+  // Pages) resolve both /practice/x and /practice/x/ without 404s.
+  trailingSlash: true,
   images: { unoptimized: true },
   // Monaco loads its workers from a CDN at runtime; nothing server-only here.
   reactStrictMode: true,
