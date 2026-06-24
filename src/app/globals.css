@@ -12,8 +12,10 @@
   --color-coal-800: #1b2130;
   --color-coal-700: #2a3142;
   --color-coal-600: #3b4356;
-  --color-ash-400: #8b93a7;
-  --color-ash-300: #aeb6c7;
+  /* Foreground scale tuned for readability, matching VS Code's dark theme.
+     ash-300 is the primary text (~VS Code #d4d4d4), ash-400 the secondary/muted. */
+  --color-ash-400: #b7bdc9;
+  --color-ash-300: #e3e6eb;
 
   --color-ember-500: #f97316;
   --color-ember-400: #fb923c;
